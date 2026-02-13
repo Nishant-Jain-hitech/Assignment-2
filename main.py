@@ -105,6 +105,7 @@ def get_tasks(
     overdue: bool | None = None,
     page: int | None = 1,
     limit: int | None = 10,
+    params: str | None = None,
     db: Session = Depends(get_db),
 ):
 
@@ -135,6 +136,11 @@ def get_tasks(
 
     if page and limit:
         return tasks[(page - 1) * limit : page * limit]
+    
+    if params:
+        params_task=db.query(TaskDB).filter(TaskDB.title.ilike(f"{params}%"))
+        # print(params_task)
+        return params_task
 
     return tasks
 
